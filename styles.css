@@ -79,6 +79,35 @@ body {
   padding-bottom: 2.5rem;
 }
 
+.hero-grid {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.hero-text { flex: 1; min-width: 0; }
+
+.hero-photo {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .hero-grid {
+    flex-direction: column-reverse;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  .hero-stats, .hero-links { justify-content: center; }
+  .hero-photo { width: 140px; height: 140px; }
+}
+
 .hero h1 {
   font-size: 2.25rem;
   margin: 0 0 0.75rem;
