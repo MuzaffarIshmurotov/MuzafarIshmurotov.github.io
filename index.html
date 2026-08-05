@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Muzafar Ishmurotov — Computational Math &amp; Applied AI</title>
+<meta name="description" content="Portfolio of Muzafar Ishmurotov — Computational Mathematics student and AI/ML engineering intern. LoRA fine-tuning, RAG, multi-agent systems, distributed inference." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <span class="brand">Muzafar Ishmurotov</span>
+    <nav class="nav">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero container">
+    <h1>Muzafar Ishmurotov</h1>
+    <p class="tagline">Computational Mathematics honors student bridging mathematical theory and applied AI — from clinical vision models to distributed multi-agent LLM infrastructure.</p>
+    <ul class="hero-stats">
+      <li><strong>3.75</strong>&nbsp;GPA</li>
+      <li><strong>0.9707</strong>&nbsp;AUC-ROC (clinical vision)</li>
+      <li><strong>5-agent</strong>&nbsp;distributed fleet built</li>
+    </ul>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:muzaffariishmurat@gmail.com">Email</a>
+      <a class="btn" href="https://github.com/MuzaffarIshmurotov" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/muzafar-ishmurotov" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+  <section id="experience" class="container section">
+    <h2>Experience</h2>
+
+    <div class="job">
+      <div class="job-head">
+        <h3>AI &amp; Machine Learning Engineering Intern</h3>
+        <span class="job-meta">Ex Venture · June 2026 – Present</span>
+      </div>
+      <p class="job-summary">Three projects spanning model training, agent systems, and distributed inference infrastructure.</p>
+
+      <div class="case-study">
+        <button class="case-toggle" aria-expanded="false">
+          <span class="case-title">Vector Creator — Self-Improving SVG Generation Pipeline</span>
+          <span class="case-chevron">+</span>
+        </button>
+        <div class="case-body">
+          <p class="case-oneliner">A flywheel that fine-tunes an LLM to draw — the model generates SVGs, a two-layer judge scores them, and the survivors become the next round of training data.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li><strong>Base model &amp; fine-tuning:</strong> Qwen2.5-Coder-7B-Instruct, fine-tuned with LoRA — full fine-tuning wasn't feasible on available hardware, so LoRA made it tractable on a free-tier cloud GPU.</li>
+            <li><strong>Quantization, twice:</strong> 4-bit (QLoRA-style) during training; q4_k_m at deployment, shrinking the merged model from 14,526 MiB to 4,460 MiB (~4.91 bits/weight).</li>
+            <li><strong>Constrained generation:</strong> output restricted to a safe SVG primitive allowlist, closing a real security risk while narrowing the output space for reliable learning.</li>
+            <li><strong>Two-layer judge:</strong> a rule-based checker for structural failures (broken XML, dangling gradients) plus a vision-language judge (qwen2.5vl) for semantic match — neither layer alone was sufficient.</li>
+            <li><strong>Quality-gated collection:</strong> candidates entered the training corpus only if they passed validation and scored ≥0.8; acceptance rate was 61/200 (≈30.5%) on a test batch.</li>
+            <li><strong>Distillation for cold-start:</strong> a stronger hosted model (DeepSeek) bootstrapped the training corpus before the local model was good enough to self-generate useful data.</li>
+          </ul>
+          <h4>What broke, and the fix</h4>
+          <ul>
+            <li>bf16/fp16 switching caused NaN divergence mid-training — recovered from an epoch-1 checkpoint instead of restarting.</li>
+            <li>A 1.5B model plateaued on spatial/geometric tasks; moving to 7B fixed it — a capacity ceiling, not a bug.</li>
+            <li>The GGUF conversion pipeline failed silently on a malformed tokenizer config — fixed with a targeted patch, no retraining needed.</li>
+          </ul>
+          <p class="case-result"><strong>Result:</strong> a working local text-to-SVG model, a reproducible training flywheel, and 26 passing tests covering validation, judging, repair, and pipeline integration.</p>
+          <p class="case-skills"><strong>Skills:</strong> LoRA/QLoRA fine-tuning, quantization tradeoffs, LLM-as-judge design, teacher–student distillation, GGUF conversion &amp; local serving (Ollama), test-driven pipeline design.</p>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <button class="case-toggle" aria-expanded="false">
+          <span class="case-title">Hermes Agent Platform — Multi-Agent RAG System &amp; Distributed Fleet</span>
+          <span class="case-chevron">+</span>
+        </button>
+        <div class="case-body">
+          <p class="case-oneliner">A retrieval-augmented agent that grew from a single RAG pipeline into a 5-agent fleet running across multiple machines — with an evaluation result that mattered more than the architecture itself.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li><strong>Retrieval pipeline:</strong> documents chunked, embedded with nomic-embed-text, retrieved by cosine similarity — 202 documents indexed into 3,393 vector segments, 0.79 top similarity on domain queries.</li>
+            <li><strong>Multi-agent orchestration:</strong> built on the open-source Hermes framework, scaled to a 5-agent fleet across multiple machines, with SKILL.md tool contracts for agent-callable tools.</li>
+            <li><strong>Provider-agnostic serving:</strong> OpenAI-compatible endpoint routing let the same agent code run against a self-hosted or hosted commercial model without rework.</li>
+            <li><strong>Model deployment:</strong> a 4B mixture-of-experts model served via vLLM on a cloud GPU, plus a multimodal/vision pipeline.</li>
+          </ul>
+          <h4>The finding that mattered most</h4>
+          <p>Benchmarking the self-hosted 4B model head-to-head against a hosted commercial LLM on the same agentic task showed that <strong>tool-call reliability, not benchmark score, determined whether the agent actually worked</strong> — reframing model selection from "highest leaderboard score" to "behaves correctly in the loop."</p>
+          <h4>Extension: leakage-audited coaching skill</h4>
+          <ul>
+            <li>Curated 1,719 raw conversation rows down to 415 valid rows with an explicit 21-column feature schema.</li>
+            <li>Trained Random Forest, Gradient Boosting, and XGBoost against a majority-class baseline.</li>
+            <li>Caught that features like <code>intent_clarity</code> and <code>efficiency_score</code> were circular — derived in a way that let the model partly predict the label from the label. Removing them dropped apparent performance but turned an inflated result into an honest one.</li>
+            <li>Shipped as Hermes Agent Skills with LaTeX reporting and an automated slide deck (python-pptx) for the leakage finding.</li>
+          </ul>
+          <p class="case-skills"><strong>Skills:</strong> RAG system design, multi-agent orchestration, LLM provider integration, feature engineering &amp; leakage detection, model comparison methodology, cross-platform agent deployment.</p>
+        </div>
+      </div>
+
+      <div class="case-study">
+        <button class="case-toggle" aria-expanded="false">
+          <span class="case-title">Distributed LLM Inference Infrastructure</span>
+          <span class="case-chevron">+</span>
+        </button>
+        <div class="case-body">
+          <p class="case-oneliner">Running inference across machines instead of one — because the model didn't fit in any single box's memory.</p>
+          <h4>How it works</h4>
+          <ul>
+            <li><strong>Distributed inference:</strong> built on the Exo framework, splitting a model across nodes rather than requiring it to fit on one machine.</li>
+            <li><strong>Pipeline parallelism:</strong> explicit layer-range sharding across two machines, chosen after weighing tensor- vs. pipeline-parallel tradeoffs.</li>
+            <li><strong>Networking:</strong> a Thunderbolt bridge connected nodes directly for higher bandwidth than typical Ethernet, including static IP assignment and peer discovery debugging from scratch.</li>
+            <li><strong>Benchmarking:</strong> measured tokens/sec under warm vs. cold conditions to quantify what distribution cost in latency versus what it bought in capacity.</li>
+          </ul>
+          <h4>The platform layer underneath</h4>
+          <ul>
+            <li>Docker/OrbStack for service orchestration.</li>
+            <li>Cloudflare tunnels backed by persistent launchd services, surviving restarts without manual intervention.</li>
+            <li>Multi-node fleet administration over SSH; reproducible Python environments with uv.</li>
+            <li>Key rotation and endpoint verification before anything was exposed publicly.</li>
+          </ul>
+          <p class="case-skills"><strong>Skills:</strong> distributed systems design, parallelism strategy analysis, low-level networking, containerization, persistent service/tunnel operations, multi-node fleet administration.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="projects" class="container section">
+    <h2>Projects &amp; Competitions</h2>
+    <div class="project-grid">
+
+      <article class="project-card">
+        <h3>Glaucoma Detection — IDSC 2026</h3>
+        <p class="project-stack">Python · EfficientNet-B3 · PyTorch · Grad-CAM</p>
+        <p>Fine-tuned EfficientNet-B3 with transfer learning on the HYGD clinical fundus dataset (618 images, 288 patients), using patient-level splits, weighted cross-entropy loss, and a novel quality-aware confidence adjustment mechanism.</p>
+        <ul class="project-metrics">
+          <li>89.41% accuracy</li>
+          <li>0.9707 AUC-ROC</li>
+          <li>90.74% sensitivity</li>
+        </ul>
+        <p class="project-note">Validated with Grad-CAM saliency maps confirming clinically consistent optic disc attention.</p>
+      </article>
+
+      <article class="project-card">
+        <h3>ML Pipeline for Parkinson's Disease Detection</h3>
+        <p class="project-stack">Python · scikit-learn · Pandas</p>
+        <p>SVM classification pipeline on the UCI Parkinson's speech dataset (195 samples, 22 features) with StandardScaler, GridSearchCV, and 5-fold cross-validation.</p>
+        <ul class="project-metrics">
+          <li>94% accuracy</li>
+          <li>0.93 F1-score</li>
+        </ul>
+      </article>
+
+      <article class="project-card">
+        <h3>Air Pollution Prediction Using Machine Learning</h3>
+        <p class="project-stack">Python · scikit-learn · XGBoost · Matplotlib</p>
+        <p>Regression models (Linear Regression, Random Forest, XGBoost) to predict PM2.5 from meteorological features.</p>
+        <ul class="project-metrics">
+          <li>RMSE 4.7</li>
+          <li>+31% vs. linear baseline</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="education" class="container section">
+    <h2>Education &amp; Skills</h2>
+
+    <div class="edu-skills-grid">
+      <div>
+        <h3>Education</h3>
+        <p><strong>State Islamic University of Malang (UIN Malang)</strong><br />
+        B.Sc. in Mathematics · 2023 – 2026<br />
+        GPA: 3.75 / 4.00</p>
+        <p class="coursework">Relevant coursework: Machine Learning &amp; AI, Numerical Analysis, Probability &amp; Statistics, Linear Algebra, Pattern Recognition &amp; Image Processing, Data Mining &amp; Databases, Operations Research, Data Structures &amp; Algorithms.</p>
+
+        <h3>Also</h3>
+        <ul class="plain-list">
+          <li><strong>Computational Laboratory Assistant</strong>, UIN Malang (2024–2025) — supported 30+ students across weekly Python/ML labs.</li>
+          <li><strong>Climate Hub Ambassador</strong>, Youth Climate &amp; Development Program (2025–Present).</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Skills</h3>
+        <dl class="skills-list">
+          <dt>Programming</dt>
+          <dd>Python, MATLAB, SQL, JavaScript</dd>
+          <dt>ML &amp; AI</dt>
+          <dd>LLM Fine-Tuning (LoRA/QLoRA), RAG, Multi-Agent Systems, Distributed Inference, Neural Networks, Model Evaluation</dd>
+          <dt>Data &amp; Analytics</dt>
+          <dd>EDA, Statistical Modeling, Time-Series Analysis, Data Visualization, MySQL, PostgreSQL, SQLite</dd>
+          <dt>Mathematics</dt>
+          <dd>Numerical Methods, Mathematical Modeling, Differential Equations, Optimization, Algorithm Design</dd>
+          <dt>Tools</dt>
+          <dd>Git &amp; GitHub, Docker, vLLM, Ollama, Hugging Face Transformers, Google Colab, LaTeX</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="container section contact-section">
+    <h2>Contact</h2>
+    <p>Seeking 2026 internship opportunities at the intersection of mathematical theory and applied AI.</p>
+    <div class="hero-links">
+      <a class="btn btn-primary" href="mailto:muzaffariishmurat@gmail.com">muzaffariishmurat@gmail.com</a>
+      <a class="btn" href="https://github.com/MuzaffarIshmurotov" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://linkedin.com/in/muzafar-ishmurotov" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© 2026 Muzafar Ishmurotov · Malang, Indonesia</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
